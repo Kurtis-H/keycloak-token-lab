@@ -44,6 +44,8 @@ Each is a token-handling mistake that has shipped in real systems, switched on w
 | `no-scope-check` | Writing only needs a valid token, not the write scope | `aReadOnlyClientCannotWrite` |
 | `wildcard-redirect` | The web client's redirect URI is `https://booking.example/*` (realm config, not code) | `anotherPageOnTheSameSiteIsRejected` |
 
+From the first CI run: all 18 tests pass, and with each bug switched on, its own test fails and the other 17 still pass.
+
 The last one is a configuration bug in Keycloak itself, which is where many real OAuth incidents start: the code can be perfect and the realm still hands out codes to the wrong page.
 
 ## Run it
