@@ -35,6 +35,14 @@ jobs:
           junit: target/surefire-reports/*.xml
           run-per-dir: "true"
           cache-key-prefix: flaky-keycloak-token-lab
+      - name: Report results to the quality dashboard
+        # Before the planted-bug runs below: they rerun the tests against broken builds
+        # and replace the reports, so only these are the real run's.
+        if: always()
+        uses: Kurtis-H/quality-dashboard/report@6a1ab0046ad94806e493b26bade083f79aee2797 # main
+        with:
+          results: |
+            junit Token and redirect tests: target/surefire-reports/TEST-*.xml
       - name: Every planted bug is caught by its own test
         shell: bash # with pipefail, so tee doesn't hide the exit code
         run: scripts/prove-bugs.sh | tee -a "$GITHUB_STEP_SUMMARY"
